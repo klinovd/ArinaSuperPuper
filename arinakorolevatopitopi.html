@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Арине 18 лет от Димы! 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0b2e, #2a1a4a, #3c2a5e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+            padding: 15px;
+        }
+        .card {
+            text-align: center;
+            padding: 25px 18px;
+            background: rgba(100, 70, 140, 0.35);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 2px rgba(155, 89, 182, 0.4);
+            border: 1px solid rgba(180, 130, 255, 0.5);
+            max-width: 95%;
+            width: 100%;
+        }
+        h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #e0b0ff, #c084fc, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .age-badge {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #d8b4fe, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .name-18 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f0e6ff, #d4b8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-color: rgba(100, 70, 140, 0.4);
+            display: inline-block;
+            padding: 6px 25px;
+            border-radius: 50px;
+        }
+        .photo-container {
+            margin: 15px auto;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #c084fc;
+            box-shadow: 0 0 20px rgba(155, 89, 182, 0.5);
+            background: #2a1a4a;
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .message {
+            font-size: 1rem;
+            color: #e9d5ff;
+            margin: 15px 0;
+        }
+        .personal-message {
+            background: rgba(155, 89, 182, 0.3);
+            border-radius: 30px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #c084fc;
+        }
+        .personal-message p {
+            color: #f0e6ff;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        .personal-message .signature {
+            margin-top: 10px;
+            font-style: italic;
+            color: #d8b4fe;
+        }
+        button {
+            background: linear-gradient(135deg, #9b59b6, #7c3aed);
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #4a1d6e;
+            margin-top: 10px;
+        }
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #4a1d6e;
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 20px;
+            top: -30px;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .balloon {
+            position: fixed;
+            bottom: -120px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50%;
+            z-index: 5;
+            pointer-events: none;
+            animation: flyUp 14s infinite ease-out;
+        }
+        .balloon:after {
+            content: "🎈";
+            position: absolute;
+            bottom: -25px;
+            left: 15px;
+            font-size: 20px;
+        }
+        @keyframes flyUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-140vh); opacity: 0; }
+        }
+        .star-twinkle {
+            position: fixed;
+            background: radial-gradient(circle, #e9d5ff, #c084fc);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            z-index: 2;
+            animation: sparkle 2s infinite alternate;
+        }
+        @keyframes sparkle {
+            0% { opacity: 0.2; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.5);}
+        }
+        .music-control {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(80, 50, 120, 0.85);
+            border: 1px solid rgba(180, 130, 255, 0.5);
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            color: #e9d5ff;
+            cursor: pointer;
+            z-index: 100;
+        }
+        footer {
+            margin-top: 15px;
+            font-size: 0.65rem;
+            color: #c4b0e0;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="birthdaySong" loop preload="auto">
+    <source src="" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicToggle" style="display: none;">🔇 Выкл музыку</button>
+
+<div class="card">
+    <h1>💜 С 18-ЛЕТИЕМ 💜</h1>
+    <div class="age-badge">18 🔥</div>
+    <div class="name-18">✨ АРИНА ✨</div>
+    
+    <!-- Фото: положи файл arina.jpg в ту же папку -->
+    <div class="photo-container">
+        <img src="Arina.jpg" alt="Арина" onerror="this.parentElement.style.display='none'">
+    </div>
+    
+    <div class="message">
+        Сегодня ты официально взрослая! <br>
+        Пусть мечты сбываются, а счастье переполняет сердце! 💜
+    </div>
+
+    <!-- ЛИЧНОЕ СООБЩЕНИЕ ОТ ДИМЫ ПРО ПИТЕР -->
+    <div class="personal-message">
+        <p>💜 Арина, с днём рождения! 💜</p>
+        <p>Я очень хочу приехать в Питер и встретиться с тобой!</p>
+        <p>Пусть эта мечта скорее сбудется! ❤️</p>
+        <div class="signature">— Дима</div>
+    </div>
+    
+    <button id="boomBtn">💥 БАХНИ СЮДА! 💥</button>
+    <footer>Нажми — устроим взрыв эмоций 🎆</footer>
+</div>
+
+<script>
+    const audio = document.getElementById('birthdaySong');
+    const toggleBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    function startMusic() {
+        if (!isPlaying) {
+            audio.play().then(() => {
+                isPlaying = true;
+                toggleBtn.innerHTML = '🔇 Выкл музыку';
+            }).catch(e => {
+                console.log('Ошибка:', e);
+            });
+        }
+        document.body.removeEventListener('click', startMusic);
+        document.body.removeEventListener('touchstart', startMusic);
+    }
+
+    document.body.addEventListener('click', startMusic);
+    document.body.addEventListener('touchstart', startMusic);
+
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isPlaying) {
+            audio.pause();
+            isPlaying = false;
+            toggleBtn.innerHTML = '🎵 Вкл музыку';
+        } else {
+            audio.play();
+            isPlaying = true;
+            toggleBtn.innerHTML = '🔇 Выкл музыку';
+        }
+    });
+
+    function massiveConfetti(howMany = 200) {
+        const colors = ['#9b59b6', '#a855f7', '#c084fc', '#d8b4fe', '#e9d5ff', '#7c3aed'];
+        for (let i = 0; i < howMany; i++) {
+            const c = document.createElement('div');
+            c.classList.add('confetti');
+            c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            c.style.width = (Math.random() * 10 + 4) + 'px';
+            c.style.height = (Math.random() * 16 + 6) + 'px';
+            c.style.left = Math.random() * window.innerWidth + 'px';
+            const duration = Math.random() * 3 + 2;
+            c.style.animationDuration = duration + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), duration * 1000);
+        }
+    }
+
+    function releaseBalloons(count = 30) {
+        for (let i = 0; i < count; i++) {
+            const ball = document.createElement('div');
+            ball.classList.add('balloon');
+            const hue = 260 + Math.random() * 40;
+            ball.style.background = `radial-gradient(circle at 30% 35%, hsl(${hue}, 85%, 65%), hsl(${hue}, 80%, 45%))`;
+            ball.style.width = (Math.random() * 40 + 35) + 'px';
+            ball.style.height = (Math.random() * 50 + 45) + 'px';
+            ball.style.left = Math.random() * 100 + '%';
+            ball.style.animationDuration = Math.random() * 8 + 9 + 's';
+            document.body.appendChild(ball);
+            setTimeout(() => ball.remove(), 15000);
+        }
+    }
+
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star-twinkle');
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        document.body.appendChild(star);
+    }
+
+    function showFlyMessage() {
+        const msg = document.createElement('div');
+        msg.innerText = `💜 18 ЛЕТ, АРИНА! ДИМА ТЕБЯ ПОЗДРАВЛЯЕТ! 💜`;
+        msg.style.position = 'fixed';
+        msg.style.bottom = '20%';
+        msg.style.left = '50%';
+        msg.style.transform = 'translateX(-50%)';
+        msg.style.background = 'linear-gradient(135deg, #a855f7, #7c3aed)';
+        msg.style.color = 'white';
+        msg.style.padding = '12px 20px';
+        msg.style.borderRadius = '50px';
+        msg.style.fontSize = '1.1rem';
+        msg.style.fontWeight = 'bold';
+        msg.style.zIndex = '10001';
+        msg.style.whiteSpace = 'nowrap';
+        msg.style.boxShadow = '0 5px 20px black';
+        msg.style.animation = 'floatMsg 3s ease-out forwards';
+        document.body.appendChild(msg);
+        const style = document.createElement('style');
+        style.textContent = `@keyframes floatMsg { 0% { opacity: 0; transform: translateX(-50%) translateY(20px); } 20% { opacity: 1; transform: translateX(-50%) translateY(0px); } 80% { opacity: 1; transform: translateX(-50%) translateY(-20px); } 100% { opacity: 0; transform: translateX(-50%) translateY(-70px); } }`;
+        document.head.appendChild(style);
+        setTimeout(() => msg.remove(), 3000);
+    }
+
+    document.getElementById('boomBtn').addEventListener('click', function() {
+        massiveConfetti(250);
+        setTimeout(() => massiveConfetti(180), 200);
+        releaseBalloons(35);
+        showFlyMessage();
+        const btn = document.getElementById('boomBtn');
+        const oldText = btn.innerText;
+        btn.innerText = '💜 18 ЛЕТ! УРА! 💜';
+        setTimeout(() => { btn.innerText = oldText; }, 2000);
+        setTimeout(() => { massiveConfetti(150); }, 1000);
+    });
+
+    setTimeout(() => { releaseBalloons(20); }, 500);
+</script>
+</body>
+</html>
+ 
+     
